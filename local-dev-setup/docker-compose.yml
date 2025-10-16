@@ -1,0 +1,58 @@
+services:
+  redis:
+    image: redis:7.4-alpine
+    command: redis-server /usr/local/etc/redis/redis.conf
+    volumes:
+      - ./config/redis.conf:/usr/local/etc/redis/redis.conf
+    ports:
+      - 6379:6379
+    networks:
+      - redis-network
+
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    restart: always
+    environment:
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: root
+      REDIS_USERNAME: root
+      HTTP_USER: root
+      HTTP_PASSWORD: root
+    ports:
+      - 8081:8081
+    networks:
+      - redis-network
+
+  postgres:
+    container_name: postgres
+    image: postgres:17.5
+    ports:
+      - '5432:5432'
+    volumes:
+      - ./db-data/:/var/lib/postgresql/data/
+    env_file:
+      - docker.env
+    networks:
+      - postgres
+  pgadmin:
+    container_name: pgadmin
+    image: dpage/pgadmin4:latest
+    links:
+      - postgres:postgres
+    ports:
+      - '8070:80'
+    volumes:
+      - ./pgdata/pgadmin:/root/.pgadmin
+    env_file:
+      - docker.env
+    networks:
+      - postgres
+networks:
+  postgres:
+    driver: bridge
+  redis-network:
+    driver: bridge
+volumes:
+  db:
+    driver: local

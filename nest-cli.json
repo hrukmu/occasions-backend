@@ -1,0 +1,66 @@
+{
+  "collection": "@nestjs/schematics",
+  "sourceRoot": "apps/bigbang/src",
+  "monorepo": true,
+  "root": "apps/bigbang",
+  "compilerOptions": {
+    "webpack": true,
+    "tsConfigPath": "apps/bigbang/tsconfig.app.json",
+    "plugins": ["@nestjs/swagger"]
+  },
+  "projects": {
+    "bigbang": {
+      "type": "application",
+      "root": "apps/bigbang",
+      "entryFile": "main",
+      "sourceRoot": "apps/bigbang/src",
+      "compilerOptions": {
+        "assets": [
+          {
+            "include": "email/templates/**/*.hbs",
+            "outDir": "./dist/apps/bigbang",
+            "input": "./src",
+            "watchAssets": true
+          }
+        ],
+        "tsConfigPath": "apps/bigbang/tsconfig.app.json"
+      }
+    },
+    "auth": {
+      "type": "library",
+      "root": "libs/auth",
+      "entryFile": "index",
+      "sourceRoot": "libs/auth/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/auth/tsconfig.lib.json"
+      }
+    },
+    "helpers": {
+      "type": "library",
+      "root": "libs/helpers",
+      "entryFile": "index",
+      "sourceRoot": "libs/helpers/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/helpers/tsconfig.lib.json"
+      }
+    },
+    "redis": {
+      "type": "library",
+      "root": "libs/redis",
+      "entryFile": "index",
+      "sourceRoot": "libs/redis/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/redis/tsconfig.lib.json"
+      }
+    },
+    "cosmic-ray": {
+      "type": "library",
+      "root": "libs/cosmic-ray",
+      "entryFile": "index",
+      "sourceRoot": "libs/cosmic-ray/src",
+      "compilerOptions": {
+        "tsConfigPath": "libs/cosmic-ray/tsconfig.lib.json"
+      }
+    }
+  }
+}
